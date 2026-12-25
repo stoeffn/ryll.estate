@@ -7,7 +7,9 @@
 <link rel="canonical" href="https://ryll.estate/">
 <meta name="theme-color" content="#040303">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040303'/%3E%3Cpath d='M7 8h4v16H7zM14 8h4v16h-4zM21 8h4v16h-4z' fill='%23cfc8bb'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   html, body { height: 100%; margin: 0; background: #040303; overflow: hidden; overscroll-behavior: none; }
   body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -1176,7 +1178,7 @@
   // ---- The lamp follows the mouse or a finger
 
   const lamp = { x: 0, y: 0, power: 0, toX: 0, toY: 0, on: false, touched: false };
-  const eye = { x: WIDTH / 2, y: 5300 };
+  const eye = { x: WIDTH / 2, y: 5300 };                // where one stands: in front of the middle, on the ground floor
   let rest = null;                                      // where the mouse was: browsers also report one that only rests on the page
   const move = e => {
     const moved = rest && (rest[0] !== e.clientX || rest[1] !== e.clientY);
@@ -1242,7 +1244,7 @@
     }
   };
 
-  // The glass lies behind the wall, so it moves a little against it as the lamp, and with it the eye, moves.
+  // The glass lies behind the wall, so it looks a little smaller and closer to where one stands.
   const drawRoom = (r, t, dt, reach) => {
     const [x0, y0, x1, y1] = r.w, on = calm.matches ? 1 : ease((t - r.on) / 0.6);
     const dx = Math.max(x0 - lamp.x, 0, lamp.x - x1), dy = Math.max(y0 - lamp.y, 0, lamp.y - y1);
@@ -1271,11 +1273,6 @@
     lamp.power += (shy - lamp.power) * near(dt, shy > lamp.power ? 0.18 : 0.3);
     const follow = near(dt, 0.07);
     lamp.x += (lamp.toX - lamp.x) * follow; lamp.y += (lamp.toY - lamp.y) * follow;
-    if (!calm.matches) {
-      const turn = near(dt, 0.5), k = lamp.power * 0.34;
-      eye.x += (WIDTH / 2 + (lamp.x - WIDTH / 2) * k - eye.x) * turn;
-      eye.y += (5300 + (lamp.y - 3000) * k * 0.6 - eye.y) * turn;
-    }
     drawSky(t);
     light(dt, reach);
 

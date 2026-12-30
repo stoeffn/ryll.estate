@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ryll.estate</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#040303;color:#cfc6bb;font:1.1rem/1.5 Optima,Candara,"Noto Sans",sans-serif;text-align:center}
+p{margin:0;padding:2rem;max-width:26rem;text-wrap:balance}
+[hidden]{display:none}
+</style>
+<body>
+<p id="en" hidden>This link isn’t complete. Please open it again from your message.</p>
+<p id="de" lang="de" hidden>Dieser Link ist nicht vollständig. Bitte öffne ihn noch einmal aus deiner Nachricht.</p>
+<noscript><p>Please allow JavaScript for this page.<br><span lang="de">Bitte erlaube JavaScript für diese Seite.</span></p></noscript>
+<script>
+// Forwards a personal link to its second page, and only there: nothing in the link can choose another address.
+// The personal part stands after "#", which browsers keep to themselves. "?code=" works, too.
+const door = "https://sunset-valley.steffen-795.workers.dev/";
+function go() {
+  const own = location.hash.slice(1) || new URLSearchParams(location.search).get("code") || "";
+  if (/^[a-z0-9]{28}$/.test(own)) { location.replace(door + own + "/2/"); return; }
+  const words = /^de\b/i.test(navigator.language) ? "de" : "en";
+  document.documentElement.lang = words;
+  document.getElementById(words).hidden = false;
+}
+addEventListener("hashchange", go);
+go();
+</script>
